@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HTML Presentation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            width: 850px;
+            min-height: 480px;
+            margin: 20px auto;
+            padding: 50px;
+            box-sizing: border-box;
+            border-radius: 10px;
+            page-break-after: always;
+        }
+
+        h1 {
+            color: #e44d26;
+            text-align: center;
+            font-size: 40px;
+        }
+
+        h2 {
+            color: #264de4;
+            border-bottom: 2px solid #e44d26;
+            padding-bottom: 10px;
+        }
+
+        p, li {
+            font-size: 21px;
+            line-height: 1.6;
+        }
+
+        .center {
+            text-align: center;
+            padding-top: 100px;
+        }
+
+        .code {
+            background: #eeeeee;
+            padding: 15px;
+            font-size: 18px;
+            border-radius: 5px;
+        }
+
+        .footer {
+            text-align: center;
+            color: gray;
+            margin-top: 40px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .slide {
+                width: 100%;
+                height: 100vh;
+                min-height: 0;
+                margin: 0;
+                border-radius: 0;
+                page-break-after: always;
+                break-after: page;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide center">
+    <h1>HTML PRESENTATION</h1>
+    <h2>HyperText Markup Language</h2>
+    <p>Introduction to Web Development</p>
+    <p><b>Presented by: Your Name</b></p>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+    <h2>1. What is HTML?</h2>
+    <p>HTML stands for HyperText Markup Language.</p>
+    <ul>
+        <li>HTML is used to create web pages.</li>
+        <li>It is the standard language of web development.</li>
+        <li>HTML describes the structure of a webpage.</li>
+        <li>It uses tags and elements.</li>
+    </ul>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+    <h2>2. Basic Structure of HTML</h2>
+    <p>Every HTML document follows a basic structure.</p>
+
+    <div class="code">
+        &lt;!DOCTYPE html&gt;<br>
+        &lt;html&gt;<br>
+        &lt;head&gt;<br>
+        &nbsp;&nbsp;&lt;title&gt;My Website&lt;/title&gt;<br>
+        &lt;/head&gt;<br>
+        &lt;body&gt;<br>
+        &nbsp;&nbsp;&lt;h1&gt;Hello World&lt;/h1&gt;<br>
+        &lt;/body&gt;<br>
+        &lt;/html&gt;
+    </div>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+    <h2>3. HTML Tags</h2>
+    <p>HTML tags are keywords enclosed within angle brackets.</p>
+
+    <ul>
+        <li>&lt;h1&gt; - Heading tag</li>
+        <li>&lt;p&gt; - Paragraph tag</li>
+        <li>&lt;br&gt; - Line break tag</li>
+        <li>&lt;hr&gt; - Horizontal line</li>
+        <li>&lt;div&gt; - Container tag</li>
+    </ul>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+    <h2>4. HTML Lists</h2>
+    <p>HTML provides two common types of lists.</p>
+
+    <h3>Ordered List</h3>
+    <ol>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ol>
+
+    <h3>Unordered List</h3>
+    <ul>
+        <li>Computer</li>
+        <li>Mobile</li>
+        <li>Laptop</li>
+    </ul>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+    <h2>5. HTML Links and Images</h2>
+
+    <h3>HTML Link</h3>
+    <div class="code">
+        &lt;a href="https://www.google.com"&gt;<br>
+        &nbsp;&nbsp;Visit Google<br>
+        &lt;/a&gt;
+    </div>
+
+    <h3>HTML Image</h3>
+    <div class="code">
+        &lt;img src="image.jpg" alt="My Image"&gt;
+    </div>
+
+    <p>Links connect webpages, and images display pictures.</p>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+    <h2>6. HTML Forms</h2>
+    <p>Forms are used to collect information from users.</p>
+
+    <div class="code">
+        &lt;form&gt;<br>
+        &nbsp;&nbsp;&lt;label&gt;Name:&lt;/label&gt;<br>
+        &nbsp;&nbsp;&lt;input type="text"&gt;<br><br>
+        &nbsp;&nbsp;&lt;label&gt;Email:&lt;/label&gt;<br>
+        &nbsp;&nbsp;&lt;input type="email"&gt;<br><br>
+        &nbsp;&nbsp;&lt;button type="submit"&gt;Submit&lt;/button&gt;<br>
+        &lt;/form&gt;
+    </div>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide center">
+    <h1>THANK YOU!</h1>
+    <h2>Conclusion</h2>
+    <p>HTML is the foundation of web development.</p>
+    <p>It helps us create structured and meaningful webpages.</p>
+    <h2>Thank You</h2>
+</div>
+
+</body>
+</html>
