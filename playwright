@@ -1,0 +1,13 @@
+Question:1
+
+test('Login test', { tag: '@sanity' }, async ({ page }) => {
+    // Test code
+});
+
+
+Question:2
+
+npx playwright test --list --grep @sanity
+
+Question:3
+npx playwright test --grep "@sanity|@smoke"
