@@ -1,0 +1,52 @@
+const { test, expect } = require('@playwright/test');
+
+test.describe('HomePage Test Cases', () => {
+
+    // Before all test cases
+    test.beforeAll(async () => {
+        console.log('Starting HomePage Tests');
+    });
+
+    // Before each test case
+    test.beforeEach(async ({ page }) => {
+        await page.goto('https://www.saucedemo.com/');
+    });
+
+    // Test Case 1
+    test('TC_01 - Verify HomePage Title', async ({ page }) => {
+        await expect(page).toHaveTitle(/Swag Labs/);
+    });
+
+    // Test Case 2
+    test('TC_02 - Verify Login Page URL', async ({ page }) => {
+        await expect(page).toHaveURL('https://www.saucedemo.com/');
+    });
+
+    // Test Case 3
+    test('TC_03 - Verify Username Field', async ({ page }) => {
+        await expect(page.locator('#user-name')).toBeVisible();
+    });
+
+    // Test Case 4
+    test('TC_04 - Verify Password Field', async ({ page }) => {
+        await expect(page.locator('#password')).toBeVisible();
+    });
+
+    // After each test case
+    test.afterEach(async () => {
+        console.log('Test Case Completed');
+    });
+
+    // After all test cases
+    test.afterAll(async () => {
+        console.log('All HomePage Tests Completed');
+    });
+
+});
+
+
+
+running code:
+npx playwright test tests/homePage.spec.js
+
+npx playwright test tests/homePage.spec.js --headed
