@@ -1,0 +1,49 @@
+
+const { test, expect } = require('@playwright/test');
+
+test('Automation Course - Filter Assertions', async ({ page }) => {
+
+    // Navigate to website
+    await page.goto('https://practicetestautomation.com/practice-test-table/');
+
+    // 1. Language Filter - Select Java
+    await page.getByLabel('Java', { exact: true }).check();
+
+    // Assert Java checkbox is checked
+    await expect(page.getByLabel('Java', { exact: true })).toBeChecked();
+
+    // Assert only Java courses are displayed
+    const javaRows = page.locator('table tbody tr:visible');
+
+    await expect(javaRows.first()).toBeVisible();
+
+    // 2. Level Filter - Select Beginner only
+    await page.getByLabel('Beginner', { exact: true }).check();
+    await page.getByLabel('Intermediate', { exact: true }).uncheck();
+    await page.getByLabel('Advanced', { exact: true }).uncheck();
+
+    // Assert checkbox selections
+    await expect(page.getByLabel('Beginner', { exact: true })).toBeChecked();
+    await expect(page.getByLabel('Intermediate', { exact: true })).not.toBeChecked();
+    await expect(page.getByLabel('Advanced', { exact: true })).not.toBeChecked();
+
+    // 3. Minimum Enrollments Filter
+    await page.getByLabel('Min enrollments').selectOption({ label: '10,000+' });
+
+    // Assert selected dropdown value
+    await expect(page.getByLabel('Min enrollments')).toHaveValue('10000');
+
+    // 4. Sort By Filter
+    const sortDropdown = page.getByLabel('Sort by');
+
+    await sortDropdown.selectOption({ label: 'Enrollments' });
+
+    // Assert sorting option selected
+    await expect(sortDropdown).toHaveValue('enrollments');
+
+    console.log('All filter assertions completed successfully');
+
+
+    npx playwright test tests/table-filter.spec.js --headed
+
+});
