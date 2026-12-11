@@ -1,0 +1,43 @@
+
+const { test, expect } = require('@playwright/test');
+
+test('Handle Simple, Confirm and Prompt Alerts', async ({ page }) => {
+
+    // Navigate to website
+    await page.goto('https://www.tutorialspoint.com/selenium/practice/alerts.php');
+
+    // 1. Handle Simple Alert (1st alert)
+    page.once('dialog', async dialog => {
+        console.log('Simple Alert:', dialog.message());
+        await dialog.accept();
+    });
+
+    await page.getByRole('button', { name: 'Alert', exact: true }).click();
+
+    // 2. Handle Confirm Alert
+    page.once('dialog', async dialog => {
+        console.log('Confirm Alert:', dialog.message());
+        await dialog.accept();
+    });
+
+    await page.locator('button').filter({ hasText: 'Click Me' }).nth(2).click();
+
+    // 3. Handle Prompt Alert
+    page.once('dialog', async dialog => {
+        console.log('Prompt Alert:', dialog.message());
+        await dialog.accept('Yokeshwaran');
+    });
+
+    await page.locator('button').filter({ hasText: 'Click Me' }).nth(3).click();
+
+});
+
+              // Confirm Alert
+await page.locator('button').filter({ hasText: 'Click Me' }).nth(1).click();
+
+// Prompt Alert
+await page.locator('button').filter({ hasText: 'Click Me' }).nth(2).click();
+
+
+
+npx playwright test tests/alerts.spec.js --headed
